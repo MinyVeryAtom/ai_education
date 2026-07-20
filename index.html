@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>POSCO | 미래 소재로 만드는 지속가능한 산업</title>
+  <meta name="description" content="포스코의 철강, 친환경 소재, 에너지 인프라, ESG 활동을 소개하는 기업형 웹페이지입니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --posco-blue: #004098;
+      --deep-blue: #002b6b;
+      --eco-green: #03c75a;
+      --steel-gray: #4a525a;
+      --ink: #181c1d;
+      --muted: #68727d;
+      --surface: #f7fafb;
+      --surface-ice: #f4f7f8;
+      --line: #e2e8f0;
+      --white: #ffffff;
+      --max: 1280px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(#cbd5e1 0.5px, transparent 0.5px) 0 0 / 24px 24px,
+        var(--surface);
+      font-family: "Inter", "Noto Sans KR", system-ui, sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(calc(100% - 40px), var(--max));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--posco-blue);
+      font-weight: 900;
+      letter-spacing: 0;
+      font-size: 22px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 22px;
+      border: 2px solid var(--posco-blue);
+      border-radius: 50%;
+      position: relative;
+      display: inline-block;
+    }
+
+    .brand-mark::before,
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      height: 2px;
+      background: var(--posco-blue);
+      left: 5px;
+      right: 5px;
+    }
+
+    .brand-mark::before { top: 6px; }
+    .brand-mark::after { bottom: 6px; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      color: var(--steel-gray);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .nav-links a {
+      padding: 26px 0 22px;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--deep-blue);
+      border-bottom-color: var(--deep-blue);
+    }
+
+    .nav-tools {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: var(--deep-blue);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .icon-button {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--deep-blue);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: calc(100vh - 76px);
+      display: grid;
+      align-items: center;
+      padding: 70px 0 52px;
+      background:
+        linear-gradient(90deg, rgba(0, 43, 107, 0.95), rgba(0, 64, 152, 0.74), rgba(0, 64, 152, 0.25)),
+        url("https://lh3.googleusercontent.com/aida-public/AB6AXuAtxkOKeVAk20rXil1wLvUM2NQBi5gI58-cF9xtErPh4GHf8IZMvwBw3YHc7444DgVKiU6jtF8RvZB0_1W6j--3tVc-8jj4SKXxNLclrj13ltpf3_Jh-225oGZee2rmH9QyGCsRGrygNWcLUe0j3boJfdmwlTZmb3c6ldaxXbm4g2-KfKo1tk4blKxlOf-1Oe2fghpk5uzHlbBYPL8yUx56I1KpQUf3YIZKW0xdLCeGY9BeqPJC5UpqOgafSdCGIaccC3ZwO-24sw") center / cover;
+      color: var(--white);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .hero h1 {
+      max-width: 820px;
+      margin: 26px 0 22px;
+      font-size: clamp(42px, 6vw, 80px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 660px;
+      margin: 0 0 34px;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 19px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .button.primary { background: var(--eco-green); color: white; }
+    .button.blue { background: var(--posco-blue); color: white; }
+    .button.ghost { border-color: rgba(255, 255, 255, 0.45); color: white; }
+    .button.outline { border-color: #aeb7c2; color: var(--deep-blue); background: transparent; }
+
+    section { padding: 96px 0; }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 36px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 10px;
+      color: var(--deep-blue);
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.18;
+    }
+
+    .section-head p {
+      margin: 0;
+      max-width: 620px;
+      color: var(--steel-gray);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .media-card {
+      position: relative;
+      min-height: 420px;
+      color: white;
+      grid-column: span 8;
+    }
+
+    .media-card .image,
+    .split-card .image,
+    .news-card .image {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform .6s ease;
+    }
+
+    .media-card:hover .image,
+    .split-card:hover .image,
+    .news-card:hover .image { transform: scale(1.04); }
+
+    .shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(0, 23, 58, .86), rgba(0, 23, 58, .18));
+    }
+
+    .media-content {
+      position: absolute;
+      left: 36px;
+      right: 36px;
+      bottom: 34px;
+    }
+
+    .media-content h3,
+    .impact h3,
+    .split-card h3,
+    .small-card h3,
+    .news-card h3 { margin: 0 0 12px; }
+
+    .impact {
+      grid-column: span 4;
+      padding: 34px;
+      background: var(--posco-blue);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .metric {
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .18);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 36px;
+      line-height: 1;
+    }
+
+    .metric span {
+      color: rgba(255, 255, 255, .72);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .split-card {
+      grid-column: span 6;
+      display: grid;
+      grid-template-rows: 245px auto;
+    }
+
+    .split-card .media {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .split-card .body,
+    .small-card,
+    .news-card .body { padding: 28px; }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .tag {
+      padding: 6px 10px;
+      background: var(--surface-ice);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--steel-gray);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .small-card { grid-column: span 4; }
+
+    .small-card .symbol {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 22px;
+      color: var(--posco-blue);
+      background: var(--surface-ice);
+      border-radius: 4px;
+      font-weight: 900;
+    }
+
+    .esg {
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .roadmap-step {
+      padding: 32px;
+      background: var(--surface-ice);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .year {
+      display: inline-grid;
+      place-items: center;
+      width: 76px;
+      height: 76px;
+      margin-bottom: 22px;
+      color: var(--deep-blue);
+      border: 4px solid white;
+      border-radius: 50%;
+      background: #d9e2ff;
+      font-weight: 900;
+      box-shadow: 0 0 0 1px var(--line);
+    }
+
+    .year.green {
+      color: white;
+      background: var(--eco-green);
+    }
+
+    .year.blue {
+      color: white;
+      background: var(--posco-blue);
+    }
+
+    .news-card {
+      grid-column: span 4;
+      display: grid;
+      grid-template-rows: 220px auto;
+    }
+
+    .news-card .media {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .category {
+      color: var(--posco-blue);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .cta {
+      padding: 56px;
+      color: white;
+      background: linear-gradient(135deg, var(--deep-blue), var(--posco-blue));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    footer {
+      padding: 64px 0 36px;
+      background: #e5e9ea;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr repeat(4, 1fr);
+      gap: 34px;
+      margin-bottom: 40px;
+    }
+
+    footer h4 {
+      margin: 0 0 14px;
+      color: var(--deep-blue);
+      font-size: 14px;
+    }
+
+    footer a,
+    footer p,
+    .copyright {
+      display: block;
+      color: var(--steel-gray);
+      font-size: 13px;
+    }
+
+    footer a { margin: 8px 0; }
+
+    .copyright {
+      padding-top: 24px;
+      border-top: 1px solid #c3cbd4;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .media-card,
+      .impact,
+      .split-card,
+      .small-card,
+      .news-card { grid-column: span 12; }
+      .section-head,
+      .cta { align-items: start; flex-direction: column; }
+      .roadmap { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .container { width: min(calc(100% - 28px), var(--max)); }
+      .nav { height: 66px; }
+      .brand { font-size: 19px; }
+      .nav-tools span { display: none; }
+      .hero { min-height: auto; padding: 72px 0; }
+      section { padding: 72px 0; }
+      .media-content { left: 22px; right: 22px; bottom: 24px; }
+      .split-card .body,
+      .small-card,
+      .news-card .body,
+      .impact { padding: 24px; }
+      .cta { padding: 32px 24px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .copyright { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="POSCO home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        POSCO
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a class="active" href="#business">Business</a>
+        <a href="#technology">Tech/Product</a>
+        <a href="#sustainability">Sustainability</a>
+        <a href="#newsroom">Newsroom</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-tools">
+        <span>KR / EN</span>
+        <button class="icon-button" aria-label="검색">⌕</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">SUSTAINABLE MATERIALS COMPANY</span>
+        <h1>철강을 넘어 미래 산업의 기반을 만듭니다.</h1>
+        <p>포스코는 세계적 철강 경쟁력을 바탕으로 친환경 소재, 에너지 인프라, 수소 기반 제철 기술까지 확장하며 지속가능한 산업 생태계를 만들어갑니다.</p>
+        <div class="actions">
+          <a class="button primary" href="#business">사업 영역 보기</a>
+          <a class="button ghost" href="#sustainability">ESG 로드맵 보기</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="business">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Creating a Sustainable Future Through Materials</h2>
+            <p>고부가가치 철강, 이차전지 소재, 에너지 인프라를 연결해 고객 산업의 전환을 지원합니다.</p>
+          </div>
+          <a class="button outline" href="#contact">Business Inquiry</a>
+        </div>
+
+        <div class="grid">
+          <article class="card media-card">
+            <div class="image" style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuAtxkOKeVAk20rXil1wLvUM2NQBi5gI58-cF9xtErPh4GHf8IZMvwBw3YHc7444DgVKiU6jtF8RvZB0_1W6j--3tVc-8jj4SKXxNLclrj13ltpf3_Jh-225oGZee2rmH9QyGCsRGrygNWcLUe0j3boJfdmwlTZmb3c6ldaxXbm4g2-KfKo1tk4blKxlOf-1Oe2fghpk5uzHlbBYPL8yUx56I1KpQUf3YIZKW0xdLCeGY9BeqPJC5UpqOgafSdCGIaccC3ZwO-24sw')"></div>
+            <div class="shade"></div>
+            <div class="media-content">
+              <h3>Steel</h3>
+              <p>자동차, 조선, 건설, 에너지 산업에 필요한 고강도·고품질 철강 솔루션을 제공합니다.</p>
+              <a class="button blue" href="#technology">Explore Steel Solutions</a>
+            </div>
+          </article>
+
+          <aside class="card impact">
+            <div>
+              <h3>Business Impact</h3>
+              <div class="metric"><strong>Top 1</strong><span>WORLD COMPETITIVE STEELMAKER</span></div>
+              <div class="metric"><strong>2050</strong><span>NET-ZERO CARBON TARGET</span></div>
+              <div class="metric"><strong>Global</strong><span>PRESENCE IN 50+ COUNTRIES</span></div>
+            </div>
+            <p>“Leading the world with materials that move the human heart.”</p>
+          </aside>
+
+          <article class="card split-card">
+            <div class="media">
+              <div class="image" style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuCCHco4E7KAeI1H-DpY7XOz0C5IeDaEphftFiV6dIdoku4eg-omdnk0EpD_qBfU7Lk9Nx9GXKCpiugc51l2ixAEAmtGhm6Ytzg-RMKFWUIPv8irvrLqmOzUia_EGHA2tyQjnoafxAQ3XhJE0SGocWNP05zuS3ZkxiJeP_blvbVb9SNpggp_Uu7qonlA34czWSX8ddU8wNfx-uPegH6KDnS99YLFd916BxTBqYtSH0G1lXSvybdNOz66iSNm3k2PLxYnSIdsm8a6ng')"></div>
+            </div>
+            <div class="body">
+              <h3>Eco-friendly Materials</h3>
+              <p>리튬·니켈 원료 확보부터 양극재·음극재 생산까지 이차전지 소재 밸류체인을 강화합니다.</p>
+              <div class="tag-row">
+                <span class="tag">Lithium</span><span class="tag">Nickel</span><span class="tag">EV Batteries</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card split-card">
+            <div class="media">
+              <div class="image" style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuBsoUlABPq1SBRFHhkEzlcf1U8fhFHpxVV_djyoGODu6jZD8Br4CoeQi2L0GClyGtxGWA3rO09NTH-MRootx1-wBZI9hBMQ8ZGfqgJAAFE_rdiFJ4nPErRSza88wfPwzb0tGCow0WY0362dXX7odbQ7HbMaULwAuktXE_iPaAhg_4535bN2maTCc4An_tdWPCXUo7l7oFflfphixc_HnFsGhCfyV7RFSY7RQAIqtGHj__QELeNLB_2OkWy2Uiqr7hdBnjvit95TSg')"></div>
+            </div>
+            <div class="body">
+              <h3>Energy & Infrastructure</h3>
+              <p>LNG 밸류체인, 재생에너지 인프라, 스마트시티 기반의 토털 에너지 솔루션을 추진합니다.</p>
+              <div class="tag-row">
+                <span class="tag">LNG</span><span class="tag">Renewable Power</span><span class="tag">Hydrogen Hub</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="technology">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Industrial Precision & Innovation</h2>
+            <p>스마트팩토리, 소재 연구, 수소환원제철 기술로 제조의 정밀도와 지속가능성을 동시에 높입니다.</p>
+          </div>
+        </div>
+        <div class="grid">
+          <article class="card small-card">
+            <div class="symbol">AI</div>
+            <h3>Smart Factory</h3>
+            <p>AI 기반 생산 시스템으로 품질 편차를 줄이고 글로벌 사업장의 운영 효율을 높입니다.</p>
+          </article>
+          <article class="card small-card">
+            <div class="symbol">R&D</div>
+            <h3>R&D Center</h3>
+            <p>모빌리티, 인프라, 에너지 산업을 위한 차세대 고기능 소재를 연구합니다.</p>
+          </article>
+          <article class="card small-card">
+            <div class="symbol">H₂</div>
+            <h3>HyREX Technology</h3>
+            <p>수소환원제철 기술을 통해 탄소 배출을 줄이는 미래 제철 공정을 준비합니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="esg" id="sustainability">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>2050 Carbon Neutral Roadmap</h2>
+            <p>환경, 사회, 지배구조와 연결된 성장 전략으로 글로벌 제조업의 지속가능한 전환을 이끕니다.</p>
+          </div>
+          <a class="button outline" href="#">ESG Report</a>
+        </div>
+        <div class="roadmap">
+          <article class="roadmap-step">
+            <span class="year">2030</span>
+            <h3>Transition Phase</h3>
+            <p>에너지 효율 개선과 저탄소 원료 적용을 통해 탄소 저감 기반을 확장합니다.</p>
+          </article>
+          <article class="roadmap-step">
+            <span class="year green">2040</span>
+            <h3>Innovation Phase</h3>
+            <p>HyREX, 탄소 포집·활용, 재생에너지 연계를 상용화 단계로 발전시킵니다.</p>
+          </article>
+          <article class="roadmap-step">
+            <span class="year blue">2050</span>
+            <h3>Net Zero Goal</h3>
+            <p>글로벌 생산 체계 전반에서 탄소중립 제철 체계를 실현하는 것을 목표로 합니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="newsroom">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Newsroom</h2>
+            <p>철강 기술, ESG, 글로벌 사업 확장에 대한 주요 소식을 한눈에 확인할 수 있습니다.</p>
+          </div>
+          <a class="button outline" href="#">View All News</a>
+        </div>
+        <div class="grid">
+          <article class="card news-card">
+            <div class="media">
+              <div class="image" style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuBpm2tyum2v5KfWVWFhAnGhE6zbP0MyZN0uy5yzhqqx6sFsKp1fKtoptSaSMptad-UHxxPsVh-rPeT7v2eOFG6Xu8eN0bVSjg-lJcCeHfwhyZnRUOlVQwYA41Za15KP2NyRXze06vzKsQamhWpkgwnqFGPX2ZdtTzDTNuJ19_8-eW1_EzlSmY41M91BRIxh6GoqfBRb0QrvKLQa4SPn4yrdeoefeAe-yZokm0ggWAZ_DZw7o_00K8prMg6ItGrr3SG-JRuQEE5wlA')"></div>
+            </div>
+            <div class="body">
+              <span class="category">ESG FOCUS</span>
+              <h3>수소환원제철 기술로 탄소중립 전환 가속</h3>
+              <p>제철 공정의 탄소 배출을 줄이는 차세대 생산 기술과 글로벌 협력 소식을 소개합니다.</p>
+            </div>
+          </article>
+          <article class="card news-card">
+            <div class="media">
+              <div class="image" style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuCFh6O8N1YLpovRSHSbBzKOlrnfg0uTcVGt7CUJvT7ntp79_a0xHD3c4c2zWurZk9eckPsvyRxmGxWqZgmeiVOQtr1P4QNJ4gdc-okF-0zSm58F6hkbI5pFgLakiCA7CNf2aMiSvLBWX80Ih87kX8EuDhGR6itxbdj4or5EYNdNamj8dPogdujrMuzC0qtRv97qLGFmq5Ckm30zmItVKQI91CyylVgCSF5W4lkmL_shL_R-Bm1TYyxHKWECXL0tHtZ0nb3ELFWhsg')"></div>
+            </div>
+            <div class="body">
+              <span class="category">BUSINESS</span>
+              <h3>전기차 부품 공급망 확장</h3>
+              <p>프리미엄 전기강판과 배터리 소재를 중심으로 글로벌 모빌리티 시장 대응력을 강화합니다.</p>
+            </div>
+          </article>
+          <article class="card news-card">
+            <div class="media">
+              <div class="image" style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuDRRkW6I5HxIwnJanXpksORXJ9mFRh7lfbmcBl8PvlClQHo3VsR2PHh-5f1Em9q7SqrNA479wMGuzBIilixPSQCREppBH-4aSW1eaNs1e-d0yYY_etjTHUABmmUywIjmag0arlut7WTfWjhHBY8RzR9du0FPgwpTyt9oXv89Ydb7yR5tOZ2qiVF22ABZxGEeIE77e3sEuFfruDF5-ZdLb7-OHdlU6BZtXVXvK_pCBFEN1TYW19dtzaVTFqTT0r2VKqNckj2rrn57w')"></div>
+            </div>
+            <div class="body">
+              <span class="category">CORPORATE</span>
+              <h3>글로벌 성장 전략 발표</h3>
+              <p>소재 사업 포트폴리오와 기술 혁신을 연결해 장기 성장 기반을 넓혀갑니다.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="cta">
+          <div>
+            <h2>Partner with the Future of Materials</h2>
+            <p>프로젝트, 제품 문의, 기술 협력 등 포스코의 글로벌 비즈니스 팀과 연결해보세요.</p>
+          </div>
+          <div class="actions">
+            <a class="button primary" href="mailto:contact@example.com">문의하기</a>
+            <a class="button ghost" href="#">브로슈어 다운로드</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand"><span class="brand-mark" aria-hidden="true"></span> POSCO</div>
+          <p>철강과 친환경 미래 소재를 통해 더 나은 산업 생태계를 만드는 글로벌 소재 기업입니다.</p>
+        </div>
+        <div>
+          <h4>Business</h4>
+          <a href="#business">Steel</a>
+          <a href="#business">Materials</a>
+          <a href="#business">Infrastructure</a>
+        </div>
+        <div>
+          <h4>Technology</h4>
+          <a href="#technology">Smart Factory</a>
+          <a href="#technology">R&D Center</a>
+          <a href="#technology">HyREX</a>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <a href="#sustainability">Sustainability</a>
+          <a href="#newsroom">Newsroom</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Sitemap</a>
+          <a href="#">Global Sites</a>
+        </div>
+      </div>
+      <div class="copyright">
+        <span>© 2026 POSCO concept webpage. All rights reserved.</span>
+        <span>Reference-based web application prototype</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
